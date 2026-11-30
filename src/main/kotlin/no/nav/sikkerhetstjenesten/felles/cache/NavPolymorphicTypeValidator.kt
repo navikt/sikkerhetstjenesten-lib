@@ -21,4 +21,10 @@ class NavPolymorphicTypeValidator(private vararg val allowedPrefixes: String = a
 
     private fun validityFor(className: String) =
         if (allowedPrefixes.any(className::startsWith)) ALLOWED else DENIED
+
+    private companion object {
+        private val allowedPrefixes = arrayOf("no.nav.sikkerhetstjenesten","no.nav.tilgangsmaskin",
+            "java.",
+            "kotlin.")
+    }
 }

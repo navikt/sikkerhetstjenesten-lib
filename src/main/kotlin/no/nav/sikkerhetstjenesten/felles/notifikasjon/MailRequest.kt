@@ -15,6 +15,7 @@ data class MailRequest(val message: MailMessage, val saveToSentItems: Boolean) {
         }
         data class MailBody(val contentType: String, val content: String?)
         data class MailRecipient(val emailAddress: MailAddress) {
+            constructor(address: String) : this(MailAddress(address))
             data class MailAddress(val address: String)
         }
     }
