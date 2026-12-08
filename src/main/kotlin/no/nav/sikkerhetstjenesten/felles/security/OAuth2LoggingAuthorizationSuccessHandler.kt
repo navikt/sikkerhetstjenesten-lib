@@ -1,7 +1,4 @@
 package no.nav.sikkerhetstjenesten.felles.security
-
-import no.nav.sikkerhetstjenesten.felles.utils.extensions.DomainExtensions.UTILGJENGELIG
-import no.nav.sikkerhetstjenesten.felles.rest.DownstreamURIContext.currentUri
 import no.nav.sikkerhetstjenesten.felles.utils.extensions.TimeExtensions.OSLO
 import org.slf4j.LoggerFactory.getLogger
 import org.springframework.security.core.Authentication
@@ -21,16 +18,15 @@ class OAuth2LoggingAuthorizationSuccessHandler(
         principal: Authentication,
         attributes: Map<String, Any>
     ) {
-        val uri = currentUri ?: UTILGJENGELIG
-        val registrationId = authorizedClient.clientRegistration.registrationId
-        val previousClient = service.loadAuthorizedClient<OAuth2AuthorizedClient>(registrationId, principal.name)
+        val id = authorizedClient.clientRegistration.registrationId
+        val previousClient = service.loadAuthorizedClient<OAuth2AuthorizedClient>(id, principal.name)
         val previousExpiry = previousClient?.expiry()
         val currentExpiry = authorizedClient.expiry()
 
         if (previousClient == null) {
-            log.info("OAuth2 første autorisering: id=$registrationId, expiresAt=$currentExpiry, uri=$uri")
+            log.info("OAuth2 første autorisering: id=$id, expiresAt=$currentExpiry")
         } else {
-            log.info("OAuth2 token fornyelse: id=$registrationId, oldExpiresAt=$previousExpiry, newExpiresAt=$currentExpiry, uri=$uri")
+            log.info("OAuth2 token fornyelse: id=$id, oldExpiresAt=$previousExpiry, newExpiresAt=$currentExpiry")
         }
         delegate.onAuthorizationSuccess(authorizedClient, principal, attributes)
     }

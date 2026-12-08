@@ -1,7 +1,6 @@
 package no.nav.sikkerhetstjenesten.felles.security
 
 import no.nav.sikkerhetstjenesten.felles.utils.extensions.DomainExtensions.UTILGJENGELIG
-import no.nav.sikkerhetstjenesten.felles.rest.DownstreamURIContext.currentUri
 
 import org.slf4j.LoggerFactory.getLogger
 import org.springframework.security.core.Authentication
@@ -15,8 +14,7 @@ class OAuth2LoggingAuthorizationFailureHandler(
 
     override fun onAuthorizationFailure(e: OAuth2AuthorizationException, principal: Authentication, attr: Map<String, Any>) {
         val registrationId = (e as? ClientAuthorizationException)?.clientRegistrationId ?: UTILGJENGELIG
-        val uri = currentUri ?:UTILGJENGELIG
-        log.debug("OAuth2 authorization feilet for id={}, errorCode={}, uri={}", registrationId, e.error.errorCode, uri)
+        log.debug("OAuth2 authorization feilet for id={}, errorCode={}", registrationId, e.error.errorCode)
         delegate.onAuthorizationFailure(e, principal, attr)
     }
 }

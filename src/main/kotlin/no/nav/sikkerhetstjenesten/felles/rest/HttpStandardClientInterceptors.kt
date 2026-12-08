@@ -9,7 +9,6 @@ import org.zalando.logbook.spring.LogbookClientHttpRequestInterceptor
 @Component
 class HttpStandardClientInterceptors(private val logbook: ObjectProvider<LogbookClientHttpRequestInterceptor>) {
     fun configure(interceptors: MutableList<ClientHttpRequestInterceptor>) {
-        interceptors.addFirst(DownstreamUriCapturingInterceptor())
         logbook.ifAvailable { interceptors.add(it) }
     }
 }
