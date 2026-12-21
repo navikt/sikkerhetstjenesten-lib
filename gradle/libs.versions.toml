@@ -1,5 +1,5 @@
 [versions]
-boot-conditionals = "6.1.1"
+boot-conditionals = "6.1.3"
 kotlin = "2.5.0"
 kotest = "6.2.7"
 logbook = "4.2.0"
