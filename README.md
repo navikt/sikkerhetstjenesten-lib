@@ -75,4 +75,4 @@ jobs:
       image: ${{ needs.build.outputs.image }}
 ```
 
-Changes to `reusable-*.yml` do not trigger a library release.
+Changes limited to `.github/workflows/`, including action version bumps, do not trigger a library release.
